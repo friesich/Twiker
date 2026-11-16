@@ -1,0 +1,10 @@
+bin/
+obj/
+*.exe
+*.pdb
+config.ini
+*.user
+*.suo
+*.userosv
+*.sln.docstates
+.vs/
