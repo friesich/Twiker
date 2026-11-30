@@ -2,6 +2,11 @@
 
 [English](readme/README.en.md) | [Русский](readme/README.ru.md) | [Polski](readme/README.pl.md) | [Українська](readme/README.ua.md)
 
+[![Download Latest Release](https://img.shields.io/github/v/release/friesich/Twiker?label=Download%20Latest%20Release&style=for-the-badge)](https://github.com/friesich/Twiker/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
+
+> **[Download Latest Release (`Twiker.exe`)](https://github.com/friesich/Twiker/releases/latest)** — Standalone ~50 KB x64 Windows executable, zero external dependencies.
+
 A compact Windows desktop utility for customizing the marquee selection rectangle in File Explorer and on the desktop. Built with WPF and Win32 P/Invoke on .NET Framework 4.5, compiling into a single standalone executable around 50 KB with zero external dependencies.
 
 ## What Twiker Does
