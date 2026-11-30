@@ -2,23 +2,30 @@
 
 [English](readme/README.en.md) | [Русский](readme/README.ru.md) | [Polski](readme/README.pl.md) | [Українська](readme/README.ua.md)
 
-A compact Windows desktop utility for customizing the marquee selection rectangle in File Explorer and on the desktop. Built with WPF and Win32 P/Invoke on .NET Framework 4.5, compiling into a single standalone executable around 50 KB with zero external dependencies.
+[![Download Latest Release](https://img.shields.io/github/v/release/friesich/Twiker?label=Download%20Latest%20Release&style=for-the-badge)](https://github.com/friesich/Twiker/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
+
+![Before and After](assets/preview.jpg)
+
+> **[Download Latest Release (`Twiker.exe`)](https://github.com/friesich/Twiker/releases/latest)**: ~50 KB x64 Windows executable, no external dependencies.
+
+Twiker changes the color of the drag-selection rectangle on the Windows desktop and in File Explorer. Written in WPF and Win32 P/Invoke on .NET Framework 4.5.
 
 ## What Twiker Does
 
-Windows hardcodes the desktop drag-selection box to a familiar blue palette (`0 120 215` fill and `0 102 204` border) and exposes no control for it inside Windows Settings. Changing it manually requires converting colors to space-separated RGB strings, writing two registry keys, notifying active windows, and restarting `explorer.exe`.
+Windows hardcodes the drag-selection box to blue (`0 120 215` fill, `0 102 204` border) with no toggle in Settings. Changing it manually requires converting colors to space-separated RGB strings, writing two registry keys, notifying active windows, and restarting `explorer.exe`.
 
 Twiker handles the entire pipeline in one click:
 
-- Dual HSV color cards for **Fill Color** (`Hilight`) and **Border Color** (`HotTrackingColor`)
-- Interactive 2D Saturation/Value canvas, Hue spectrum bar, live glow preview, and `#RRGGBB` hex input
-- Direct registry sync, live `SetSysColors` and broadcast messaging (`WM_SYSCOLORCHANGE`, `WM_SETTINGCHANGE`), and automatic session-scoped `explorer.exe` restart
-- One-click restore to stock Windows colors (`0 120 215` / `0 102 204`)
-- Live UI localization in Polish, Russian, Ukrainian, and English stored in `config.ini`
+- Separate HSV pickers for fill (`Hilight`) and border (`HotTrackingColor`) colors
+- 2D Saturation/Value field, Hue bar, color preview, and `#RRGGBB` hex input
+- Writes to the registry, calls `SetSysColors`, sends `WM_SYSCOLORCHANGE` and `WM_SETTINGCHANGE`, and restarts `explorer.exe` in the current session
+- Restores stock Windows colors (`0 120 215` and `0 102 204`) in one click
+- UI in Polish, Russian, Ukrainian, and English, saved in `config.ini`
 
 ## Documentation
 
-Read the full guide, technical pipeline breakdown, and build instructions in your preferred language:
+Full guide and build instructions:
 
 - [English documentation](readme/README.en.md)
 - [Документация на русском](readme/README.ru.md)

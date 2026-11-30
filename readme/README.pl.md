@@ -2,9 +2,9 @@
 
 [English](README.en.md) | [Русский](README.ru.md) | [Polski](README.pl.md) | [Українська](README.ua.md)
 
-Za każdym razem, gdy zaznaczasz ikony na pulpicie lub pliki w Eksploratorze Windows, system rysuje dokładnie ten sam niebieski prostokąt. W Ustawieniach systemu nie znajdziesz żadnego suwaka do jego konfiguracji, a same kolory ukryte są w rejestrze jako zwykłe ciągi RGB rozdzielone spacjami.
+**Twiker** zmienia kolor wypełnienia i obramowania ramki zaznaczenia na pulpicie oraz w Eksploratorze Windows. W Ustawieniach systemu nie ma takiej opcji, a oba kolory są zapisane w rejestrze jako ciągi RGB rozdzielone spacjami.
 
-**Twiker** zamienia te ukryte wpisy w szybkie, przejrzyste narzędzie do edycji kolorów napisane w czystym WPF i Win32 API. Gotowy plik wykonywalny zajmuje około 50 KB, działa od razu po uruchomieniu i nie korzysta z żadnych zewnętrznych bibliotek.
+Program jest napisany w WPF i Win32 API dla .NET Framework 4.5. Plik wykonywalny zajmuje około 50 KB, nie wymaga instalacji i nie korzysta z zewnętrznych bibliotek.
 
 ---
 
@@ -12,13 +12,13 @@ Za każdym razem, gdy zaznaczasz ikony na pulpicie lub pliki w Eksploratorze Win
 
 ### Podwójny edytor kolorów (`Hilight` oraz `HotTrackingColor`)
 Za wygląd ramki zaznaczenia w Windows odpowiadają dwa systemowe wpisy:
-- **Kolor wypełnienia (`Hilight`)**: półprzezroczyste wnętrze obszaru zaznaczenia (domyślnie w Windows: `0 120 215` / `#0078D7`).
-- **Kolor obramowania (`HotTrackingColor`)**: wyraźna ramka na krawędzi zaznaczenia (domyślnie w Windows: `0 102 204` / `#0066CC`).
+- Wypełnienie (`Hilight`) odpowiada za półprzezroczyste wnętrze ramki. Domyślnie w Windows: `0 120 215` (`#0078D7`).
+- Obramowanie (`HotTrackingColor`) odpowiada za zewnętrzny kontur. Domyślnie w Windows: `0 102 204` (`#0066CC`).
 
 Każda karta (`ColorPickerCard`) oferuje:
-- Dwuwymiarowe pole nasycenia i jasności z płynnym przechwytywaniem kursora
+- Dwuwymiarowe pole nasycenia i jasności z przechwytywaniem kursora podczas przeciągania
 - Pełne spektrum odcieni w zakresie 360 stopni
-- Podgląd próbki z subtelną poświatą w wybranym kolorze
+- Podgląd próbki z poświatą w wybranym kolorze
 - Bezpośrednie pole `#RRGGBB` z natychmiastową synchronizacją HSV
 
 ### Bezpośrednie wdrożenie w systemie
@@ -32,10 +32,10 @@ Kliknięcie przycisku **Zastosuj** wykonuje pełną sekwencję aktualizacji bez 
 Przycisk **Przywróć domyślne** ustawia wartości `0 120 215` oraz `0 102 204` w obu polach wyboru i natychmiast zapisuje je w systemie.
 
 ### Ciemny interfejs bez obramowania
-- **Monochromatyczna stylistyka**: czarne tło `#000000` z animacjami skali, przesunięcia i przezroczystości podczas otwierania, minimalizowania oraz zamykania okna.
-- **Ograniczanie obszaru przesuwania**: przechwytywanie `WM_MOVING` (`0x0216`) i sprawdzanie geometrii aktywnego monitora (`MonitorFromWindow` / `GetMonitorInfo`), aby okno nie uciekało poza krawędź pulpitu (margines 14 px).
-- **Zmiana języka w locie**: wektorowe flagi w XAML dla języków **PL**, **RU**, **UA** oraz **EN**, z płynnym przejściem tekstów, animacją szerokości przycisków i zapisem w pliku `config.ini`.
-- **Widok centrum modułów**: przycisk wstecz prowadzi do panelu głównego z aktywnym modułem **Zaznaczenie** oraz przygotowanymi sekcjami **System**, **Interfejs** i **Czyszczenie**.
+- Okno bez ramek na tle `#000000` z animacją otwierania, minimalizowania oraz zamykania.
+- Ogranicza przesuwanie okna do obszaru roboczego aktywnego monitora przez `WM_MOVING` (`0x0216`) i `MonitorFromWindow` / `GetMonitorInfo`. Margines: 14 px.
+- Przełącza języki **PL**, **RU**, **UA** oraz **EN** bez restartu przy użyciu wektorowych flag w XAML i zapisuje wybór w `config.ini`.
+- Przycisk wstecz otwiera panel główny z aktywnym modułem **Zaznaczenie** oraz miejscem na sekcje **System**, **Interfejs** i **Czyszczenie**.
 
 ---
 
@@ -58,7 +58,7 @@ Wartości aktualizują się natychmiast w trakcie przesuwania wskaźnika lub po 
 - **MSBuild** (`C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe`, dostępny standardowo w systemie Windows)
 
 ### Metoda 1: skrypt `build.bat`
-Uruchom plik `build.bat` z głównego katalogu repozytorium. Skrypt skompiluje wersję `Release` (`x64`, z włączoną optymalizacją) i skopiuje wynikowy plik `Twiker.exe` do katalogu głównego.
+Uruchom plik `build.bat` z głównego katalogu repozytorium. Skrypt skompiluje wersję `Release` dla `x64` i skopiuje `Twiker.exe` do katalogu głównego.
 
 ### Metoda 2: bezpośrednio przez MSBuild
 ```bat

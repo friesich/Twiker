@@ -2,24 +2,24 @@
 
 [English](README.en.md) | [Русский](README.ru.md) | [Polski](README.pl.md) | [Українська](README.ua.md)
 
-Drag a selection box across the Windows desktop or File Explorer and you get the exact same blue rectangle every time. Windows offers no option in Settings to change how that selection looks, burying both colors inside the registry as plain space-separated RGB strings.
+**Twiker** changes the fill and border colors of the drag-selection rectangle on the Windows desktop and in File Explorer. Windows has no option for this in Settings and stores both colors in the registry as space-separated RGB strings.
 
-**Twiker** turns those hidden parameters into a fast, tactile color studio built in pure WPF and Win32 API. The compiled binary weighs roughly 50 KB, needs no runtime installer on modern Windows, and ships with zero third-party packages.
+The app is built with WPF and Win32 API on .NET Framework 4.5. The compiled binary is around 50 KB, needs no installer on modern Windows, and uses no third-party packages.
 
 ---
 
-## Core Capabilities
+## Features
 
-### Dual Color Studio (`Hilight` and `HotTrackingColor`)
+### Color Pickers (`Hilight` and `HotTrackingColor`)
 Windows draws the marquee using two distinct system colors:
-- **Fill Color (`Hilight`)**: the inner translucent area of the selection box (Windows default: `0 120 215` / `#0078D7`).
-- **Border Color (`HotTrackingColor`)**: the crisp outer outline around the selection area (Windows default: `0 102 204` / `#0066CC`).
+- Fill (`Hilight`) sets the translucent interior of the selection box. Windows default is `0 120 215` (`#0078D7`).
+- Border (`HotTrackingColor`) sets the outer outline. Windows default is `0 102 204` (`#0066CC`).
 
 Each color gets its own card (`ColorPickerCard`) featuring:
-- A 2D Saturation/Value canvas with smooth mouse capture during drag
-- A full 360-degree Hue spectrum bar
-- A live swatch preview with subtle matching glow
-- A direct `#RRGGBB` hex input field with instant HSV synchronization
+- 2D Saturation/Value field with mouse capture while dragging
+- 360-degree Hue bar
+- Color preview with matching glow
+- `#RRGGBB` hex input synced with HSV
 
 ### Instant System Integration
 Pressing **Apply** triggers a complete update sequence without forcing a Windows sign-out:
@@ -31,15 +31,15 @@ Pressing **Apply** triggers a complete update sequence without forcing a Windows
 ### One-Click Stock Restore
 The **Restore Defaults** button resets both pickers to `0 120 215` and `0 102 204` and applies them back to the system right away.
 
-### Custom Frameless Interface
-- **Monochrome Dark Surface**: `#000000` canvas with soft borders, scale/opacity/translate transitions on open, minimize, restore, and close.
-- **Smart Work-Area Clamping**: hooks `WM_MOVING` (`0x0216`) and queries `MonitorFromWindow` / `GetMonitorInfo` so dragging the window stays neatly within the active monitor work area (with a 14 px edge tolerance).
-- **Live 4-Language Switcher**: vector flags drawn directly in XAML for **PL**, **RU**, **UA**, and **EN**, complete with animated text fades, width interpolation on buttons, and persistence in `config.ini`.
-- **Modular Hub Shell**: the back button opens the central hub featuring **Selection** (active marquee editor) alongside upcoming **System**, **Interface**, and **Cleanup** modules.
+### Window & Interface
+- Frameless `#000000` window with open, minimize, restore, and close animations.
+- Clamps window movement to the active monitor's work area via `WM_MOVING` (`0x0216`) and `MonitorFromWindow` / `GetMonitorInfo`, with a 14 px edge tolerance.
+- Switches between **PL**, **RU**, **UA**, and **EN** without restarting using XAML vector flags, and saves the choice to `config.ini`.
+- The back button opens the main hub with the active **Selection** module and placeholders for **System**, **Interface**, and **Cleanup**.
 
 ---
 
-## Live Registry Status Bar
+## Registry Status Bar
 
 At the bottom of the window, a status strip mirrors the currently selected RGB triplets in real time in exact Windows registry format:
 
@@ -47,7 +47,7 @@ At the bottom of the window, a status strip mirrors the currently selected RGB t
 Registry: Hilight: 0 120 215 | HotTrackingColor: 0 102 204
 ```
 
-This makes it easy to inspect or copy exact `R G B` values before applying them.
+Values update as you move the picker or type a hex code.
 
 ---
 
@@ -58,7 +58,7 @@ This makes it easy to inspect or copy exact `R G B` values before applying them.
 - **MSBuild** (`C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe`, built into Windows)
 
 ### Option 1: Using `build.bat`
-Run `build.bat` from the repository root. It builds the `Release` target (`x64`, optimizations enabled) and copies the compiled `Twiker.exe` right into the project root.
+Run `build.bat` from the repository root. It builds `Release` (`x64`) and copies `Twiker.exe` to the project root.
 
 ### Option 2: Using MSBuild Directly
 ```bat
